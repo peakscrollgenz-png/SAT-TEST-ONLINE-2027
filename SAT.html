@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital SAT Practice Platform | Tests 4–11 (All 27 Questions Each)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        sat: {
+                            blue: '#0052cc',
+                            darkblue: '#071d49',
+                            lightbg: '#f8fafc',
+                            accent: '#2563eb',
+                            success: '#059669',
+                            danger: '#dc2626',
+                            warning: '#d97706'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- MathJax for rendering equations -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        .strikethrough-option {
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+        /* Custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="h-full bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-sat-darkblue text-white px-4 py-3 flex justify-between items-center shadow-md z-20">
+        <div class="flex items-center space-x-3">
+            <button onclick="showScreen('home')" class="flex items-center space-x-2 text-white hover:text-blue-200 font-bold text-lg focus:outline-none">
+                <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+                <span>Digital SAT Prep <span class="text-xs bg-blue-600 px-2 py-0.5 rounded font-normal text-blue-100 ml-1">Tests 4–11 (216 Questions)</span></span>
+            </button>
+        </div>
+
+        <div class="flex items-center space-x-3">
+            <!-- Mode Indicator / Timer -->
+            <div id="header-test-tools" class="hidden flex items-center space-x-3">
+                <div id="timer-box" class="bg-slate-800/80 px-3 py-1 rounded text-sm font-mono flex items-center space-x-1 border border-slate-700">
+                    <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span id="timer-display">39:00</span>
+                    <button onclick="toggleTimerHide()" id="timer-hide-btn" class="ml-1 text-xs text-slate-400 hover:text-white">Hide</button>
+                </div>
+                <button onclick="toggleReferenceModal()" id="math-ref-btn" class="bg-blue-700 hover:bg-blue-600 px-2.5 py-1 rounded text-xs font-semibold flex items-center space-x-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m-6 4h6m-6 4h6M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    <span>Reference</span>
+                </button>
+            </div>
+
+            <!-- Dark Mode Toggle -->
+            <button onclick="toggleDarkMode()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 focus:outline-none" title="Toggle Theme">
+                <svg id="sun-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m8.66-8.66h-1M4.34 12h-1m15.36 6.36l-.7-.7M6.34 6.34l-.7-.7m12.72 0l-.7.7M6.34 17.66l-.7.7M12 5a7 7 0 100 14 7 7 0 000-14z"/></svg>
+                <svg id="moon-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 flex flex-col overflow-hidden relative">
+
+        <!-- SCREEN 1: HOME / DASHBOARD -->
+        <div id="screen-home" class="flex-1 overflow-y-auto p-4 md:p-8 max-w-7xl w-full mx-auto space-y-8">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-r from-sat-darkblue via-blue-900 to-indigo-900 text-white rounded-2xl p-6 md:p-8 shadow-xl relative overflow-hidden">
+                <div class="relative z-10 max-w-2xl">
+                    <span class="bg-blue-500/30 text-blue-200 border border-blue-400/30 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Official SAT Question Bank</span>
+                    <h1 class="text-3xl md:text-4xl font-extrabold mt-3 mb-2 tracking-tight">Digital SAT Prep Platform</h1>
+                    <p class="text-blue-100 text-sm md:text-base leading-relaxed">
+                        Complete 27-question sets for <strong>Practice Tests 4, 5, 6, 7, 8, 9, 10, and 11</strong>. Includes official step-by-step College Board answer explanations for every single question.
+                    </p>
+                    <div class="mt-6 flex flex-wrap gap-3">
+                        <button onclick="startCustomTest('all', 'all', getSelectedMode())" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-5 py-2.5 rounded-xl shadow-lg hover:shadow-blue-500/25 transition-all text-sm flex items-center space-x-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span>Take All SATs Combined Mega Test (216 Questions)</span>
+                        </button>
+                        <button onclick="startCustomTest('4', 'all', 'exam')" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-5 py-2.5 rounded-xl border border-white/20 transition-all text-sm flex items-center space-x-2">
+                            <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span>Simulate SAT Test 4 (Full 27 Questions)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Test Selection Grid -->
+            <div>
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-bold tracking-tight">Select SAT Practice Test (27 Questions Each)</h2>
+                    <div class="flex items-center space-x-2 text-xs">
+                        <label class="text-slate-500 dark:text-slate-400">Testing Mode:</label>
+                        <select id="home-mode-select" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1 font-medium focus:ring-2 focus:ring-blue-500">
+                            <option value="practice">Practice Mode (Instant Feedback & Solutions)</option>
+                            <option value="exam">Exam Mode (Timed, Full Review at End)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="test-cards-container">
+                    <!-- Dynamic SAT Cards for Tests 4 to 11 -->
+                </div>
+            </div>
+
+            <!-- Subject Category Quick Select -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
+                <h3 class="text-lg font-bold mb-4">Practice by Subject Area (Across All SATs)</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 hover:border-blue-500 transition-all flex justify-between items-center">
+                        <div class="space-y-1">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">Reading & Writing</span>
+                            <h4 class="font-bold text-base">All R&W Questions (SATs 4–11)</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Vocabulary, Passages, Craft & Structure, Grammar & Transitions</p>
+                        </div>
+                        <button onclick="startCustomTest('all', 'Reading and Writing', getSelectedMode())" class="bg-blue-600 text-white p-2.5 rounded-xl hover:bg-blue-700">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </button>
+                    </div>
+
+                    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 hover:border-emerald-500 transition-all flex justify-between items-center">
+                        <div class="space-y-1">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Math</span>
+                            <h4 class="font-bold text-base">All Math Questions (SATs 4–11)</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Algebra, Advanced Math, Problem Solving & Geometry</p>
+                        </div>
+                        <button onclick="startCustomTest('all', 'Math', getSelectedMode())" class="bg-emerald-600 text-white p-2.5 rounded-xl hover:bg-emerald-700">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 2: ACTIVE TEST WORKSPACE -->
+        <div id="screen-test" class="hidden flex-1 flex flex-col bg-white dark:bg-slate-900 overflow-hidden">
+
+            <!-- Test Subheader bar -->
+            <div class="bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 px-4 py-2.5 flex justify-between items-center text-xs md:text-sm">
+                <div class="flex items-center space-x-3">
+                    <span id="test-info-title" class="font-bold text-sat-darkblue dark:text-blue-300">SAT Practice Test</span>
+                    <span class="text-slate-300 dark:text-slate-600">|</span>
+                    <span id="test-info-section" class="text-slate-600 dark:text-slate-300">Reading & Writing</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button onclick="toggleOptionEliminator()" id="eliminator-btn" class="px-2.5 py-1 rounded border border-slate-300 dark:border-slate-600 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center space-x-1 transition-all" title="Strikethrough incorrect answers">
+                        <span class="line-through font-bold">ABC</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline">(Eliminate)</span>
+                    </button>
+                    <button onclick="toggleMarkForReview()" id="mark-review-btn" class="px-2.5 py-1 rounded border border-slate-300 dark:border-slate-600 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center space-x-1 text-slate-700 dark:text-slate-200">
+                        <svg id="mark-review-icon" class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                        <span id="mark-review-text">Mark for Review</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Question & Content Area -->
+            <div class="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
+
+                <!-- Left Column / Passage Area -->
+                <div id="passage-container" class="lg:w-1/2 p-5 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 overflow-y-auto bg-slate-50/50 dark:bg-slate-900/50">
+                    <div id="passage-content" class="prose dark:prose-invert max-w-none text-slate-800 dark:text-slate-200 text-sm md:text-base leading-relaxed">
+                        <!-- Passage text injected here -->
+                    </div>
+                </div>
+
+                <!-- Right Column / Question & Options Area -->
+                <div id="question-container" class="lg:w-1/2 flex-1 p-5 overflow-y-auto flex flex-col justify-between">
+                    <div class="space-y-5">
+                        <!-- Question Header & Counter -->
+                        <div class="flex justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-2">
+                            <span id="question-number-badge" class="bg-sat-darkblue text-white text-xs font-bold px-2.5 py-1 rounded">Question 1</span>
+                            <span id="question-domain-tag" class="text-xs text-slate-500 font-medium bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">Domain</span>
+                        </div>
+
+                        <!-- Question Text -->
+                        <div id="question-text" class="text-base font-medium leading-normal text-slate-900 dark:text-slate-100">
+                            <!-- Question prompt injected here -->
+                        </div>
+
+                        <!-- Options List -->
+                        <div id="options-list" class="space-y-3 pt-2">
+                            <!-- Options A, B, C, D injected here -->
+                        </div>
+
+                        <!-- Practice Mode Explanation Panel -->
+                        <div id="explanation-panel" class="hidden border-t border-slate-200 dark:border-slate-700 pt-4 mt-4 space-y-3">
+                            <div id="explanation-header" class="flex items-center space-x-2 font-bold text-sm">
+                                <!-- Correct / Incorrect badge -->
+                            </div>
+                            <div id="explanation-text" class="text-xs md:text-sm text-slate-700 dark:text-slate-300 leading-relaxed bg-slate-100 dark:bg-slate-800/80 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+                                <!-- Explanation details -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Test Footer Bar -->
+            <div class="bg-slate-100 dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 px-4 py-3 flex justify-between items-center z-10">
+                <button onclick="toggleQuestionDrawer()" class="flex items-center space-x-1.5 text-xs md:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+                    <span>Question <span id="current-q-index-footer">1</span> of <span id="total-q-footer">27</span></span>
+                    <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
+                </button>
+
+                <div class="flex items-center space-x-3">
+                    <button onclick="prevQuestion()" id="prev-btn" class="px-4 py-2 text-xs md:text-sm font-semibold rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 hover:bg-slate-100 dark:hover:bg-slate-600 disabled:opacity-40 disabled:cursor-not-allowed transition-all">
+                        Back
+                    </button>
+                    <button onclick="nextQuestion()" id="next-btn" class="px-5 py-2 text-xs md:text-sm font-semibold rounded-lg bg-blue-600 hover:bg-blue-500 text-white shadow-md transition-all">
+                        Next
+                    </button>
+                    <button onclick="submitTest()" id="submit-btn" class="hidden px-5 py-2 text-xs md:text-sm font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white shadow-md transition-all">
+                        Submit Test
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question Grid Drawer Overlay -->
+            <div id="question-drawer" class="hidden absolute inset-x-0 bottom-14 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-300 dark:border-slate-700 p-5 shadow-2xl z-30 max-h-80 overflow-y-auto">
+                <div class="flex justify-between items-center mb-3">
+                    <h4 class="font-bold text-sm">Question Navigation (27 Questions)</h4>
+                    <button onclick="toggleQuestionDrawer()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                <div class="grid grid-cols-5 sm:grid-cols-9 md:grid-cols-14 gap-2" id="question-grid-container">
+                    <!-- Dynamic Question Buttons 1-27 -->
+                </div>
+                <div class="mt-4 flex items-center space-x-4 text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 pt-3">
+                    <div class="flex items-center space-x-1"><span class="w-3 h-3 rounded-full bg-slate-200 dark:bg-slate-700"></span><span>Unanswered</span></div>
+                    <div class="flex items-center space-x-1"><span class="w-3 h-3 rounded-full bg-blu
